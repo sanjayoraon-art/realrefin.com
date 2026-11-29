@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coast FIRE Calculator | Calculate Coast FIRE Number (Individual &amp; Couples 2026)</title>
+  <meta name="description" content="Free Coast FIRE calculator for individuals and couples. Calculate your Coast FIRE number, full FIRE target, inflation-adjusted real return, and exact age you can stop saving for retirement.">
+  <meta name="keywords" content="coast fire calculator, calculate coast fire number, fire coast calculator, coast fire calculator for couples, coast fire number calculator, financial independence retire early calculator">
+  <link rel="canonical" href="https://realrefin.com/coast-fire-calculator">
+  <meta property="og:title" content="Coast FIRE Calculator &amp; Coast FIRE Number Engine | RealRefin">
+  <meta property="og:description" content="Calculate your Coast FIRE number, compare Individual vs. Couples scenarios, and see the exact age your investments can coast to retirement.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://realrefin.com/coast-fire-calculator">
+  <meta property="og:image" content="https://realrefin.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://realrefin.com/og-image.png">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#10b981">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Coast FIRE Calculator & Coast FIRE Number Engine",
+        "url": "https://realrefin.com/coast-fire-calculator",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Calculate your Coast FIRE number and full FIRE target for individuals or couples using inflation-adjusted real returns and safe withdrawal rates."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do you calculate your Coast FIRE number?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "First, divide your expected annual retirement spending by your Safe Withdrawal Rate (e.g., $60,000 ÷ 0.04 = $1,500,000 FIRE Number). Then divide that FIRE Number by (1 + Real Return Rate) raised to the power of Years Until Retirement. For example, at a 5% real return over 30 years, your Coast FIRE number is $1,500,000 ÷ (1.05^30) = $347,066."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does a Coast FIRE calculator for couples work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In Couples mode, both partners combine their current invested retirement assets and monthly contributions toward a shared household retirement spending goal. If partners have different ages, the compounding horizon is anchored to the target retirement year when the household transitions to full retirement."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens once you reach your Coast FIRE number?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Once your invested portfolio equals or exceeds your Coast FIRE number, compound growth alone is projected to grow your balance to your full FIRE number by retirement age—meaning you no longer need to make new retirement contributions and only need to earn enough to cover current living expenses."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary-navy: #0b1120;
+      --secondary-navy: #162033;
+      --accent-emerald: #10b981;
+      --accent-emerald-dark: #047857;
+      --accent-emerald-light: #ecfdf5;
+      --accent-emerald-border: #a7f3d0;
+      --accent-amber: #d97706;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --bg-light: #f8fafc;
+      --card-bg: #ffffff;
+      --border-color: #e2e8f0;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.06), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 12px 24px -4px rgba(15, 23, 42, 0.08);
+      --font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body {
+      font-family: var(--font-family);
+      background: var(--bg-light);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .rr-nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(248, 250, 252, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 1.75rem;
+    }
+    .rr-nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .rr-logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary-navy);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      letter-spacing: -0.03em;
+    }
+    .rr-logo span { color: var(--accent-emerald); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: #475569;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .nav-links a:hover { color: var(--accent-emerald-dark); }
+    .btn-nav-back {
+      background: var(--primary-navy);
+      color: #fff !important;
+      padding: 0.48rem 0.95rem;
+      border-radius: 9px;
+      font-weight: 700 !important;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.25rem 4rem; }
+
+    .page-hero {
+      background: linear-gradient(135deg, #0b1120 0%, #162033 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 2.25rem;
+      margin-bottom: 2rem;
+      border-bottom: 4px solid var(--accent-emerald);
+      box-shadow: var(--shadow-lg);
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: #6ee7b7;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.32rem 0.8rem;
+      border-radius: 50px;
+      margin-bottom: 0.9rem;
+    }
+    .page-hero h1 {
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+      margin-bottom: 0.65rem;
+    }
+    .page-hero h1 span { color: #34d399; }
+    .page-hero p { color: #cbd5e1; font-size: 0.98rem; max-width: 820px; }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 1.75rem;
+      align-items: start;
+      margin-bottom: 3rem;
+    }
+    .calc-grid > * { min-width: 0; max-width: 100%; }
+    @media (max-width: 920px) {
+      .calc-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 1.6rem;
+      box-shadow: var(--shadow-md);
+    }
+    @media (max-width: 480px) {
+      .card { padding: 1.1rem; }
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--primary-navy);
+      margin-bottom: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .toggle-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .pill-btn {
+      padding: 0.42rem 0.82rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid var(--border-color);
+      background: #f8fafc;
+      color: #475569;
+      border-radius: 50px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .pill-btn:hover { border-color: #94a3b8; color: var(--primary-navy); }
+    .pill-btn.active { background: var(--primary-navy); color: #ffffff; border-color: var(--primary-navy); }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+      margin-bottom: 1rem;
+    }
+    .mode-tab {
+      padding: 0.62rem 0.75rem;
+      border: 1.5px solid var(--border-color);
+      border-radius: 11px;
+      background: #f8fafc;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+    .mode-tab.active {
+      background: var(--accent-emerald-light);
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald-dark);
+    }
+
+    .section-sub-label {
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-emerald-dark);
+      margin: 1.15rem 0 0.65rem;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+    @media (max-width: 520px) { .form-grid-2 { grid-template-columns: 1fr; } }
+
+    .field { margin-bottom: 0.85rem; }
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 0.32rem;
+    }
+    .field input, .field select {
+      width: 100%;
+      height: 43px;
+      padding: 0 0.85rem;
+      border: 1.5px solid var(--border-color);
+      border-radius: 10px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--primary-navy);
+      background: #ffffff;
+      font-family: inherit;
+    }
+    .field input:focus, .field select:focus {
+      outline: none;
+      border-color: var(--accent-emerald);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+    }
+    .hint-text { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem; }
+
+    /* Results Panel */
+    .results-sticky { position: sticky; top: 82px; }
+    .savings-hero-box {
+      background: linear-gradient(135deg, #0b1120 0%, #162033 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 1.45rem;
+      margin-bottom: 1.1rem;
+    }
+    .savings-label { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: #94a3b8; }
+    .savings-value {
+      font-family: var(--font-mono);
+      font-size: clamp(1.9rem, 4vw, 2.55rem);
+      font-weight: 700;
+      color: #34d399;
+      line-height: 1.15;
+      margin: 0.25rem 0 0.6rem;
+    }
+    .savings-sub {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .progress-wrap {
+      margin-bottom: 1.1rem;
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+    }
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary-navy);
+      margin-bottom: 0.45rem;
+    }
+    .progress-bar-bg {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #10b981, #059669);
+      border-radius: 99px;
+      transition: width 0.25s ease;
+    }
+
+    .cpm-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-bottom: 1.1rem;
+    }
+    @media (max-width: 440px) { .cpm-split { grid-template-columns: 1fr; } }
+    .cpm-card {
+      border-radius: 14px;
+      padding: 0.95rem 1rem;
+      border: 1px solid var(--border-color);
+      background: #f8fafc;
+    }
+    .cpm-card.highlight { background: var(--accent-emerald-light); border-color: var(--accent-emerald-border); }
+    .cpm-card small { display: block; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; color: var(--text-muted); }
+    .cpm-card.highlight small { color: var(--accent-emerald-dark); }
+    .cpm-card .cpm-num { font-family: var(--font-mono); font-size: 1.35rem; font-weight: 700; color: var(--primary-navy); margin: 0.15rem 0; }
+    .cpm-card .cpm-sub { font-size: 0.78rem; color: #475569; font-weight: 600; }
+
+    .tco-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      margin-bottom: 1.15rem;
+    }
+    .tco-table th {
+      text-align: left;
+      padding: 0.55rem 0.5rem;
+      border-bottom: 2px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+    }
+    .tco-table th:not(:first-child), .tco-table td:not(:first-child) { text-align: right; }
+    .tco-table td {
+      padding: 0.58rem 0.5rem;
+      border-bottom: 1px solid #f1f5f9;
+      font-weight: 600;
+    }
+    .tco-table td:not(:first-child) { font-family: var(--font-mono); }
+
+    .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; }
+    .btn-action {
+      padding: 0.72rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+    .btn-copy { background: var(--primary-navy); color: #ffffff; }
+    .btn-copy:hover { background: var(--accent-emerald-dark); }
+    .btn-wa { background: #16a34a; color: #ffffff; }
+    .btn-wa:hover { background: #15803d; }
+    .btn-print { grid-column: 1 / -1; background: #f1f5f9; color: var(--primary-navy); border: 1px solid var(--border-color); }
+
+    .guide-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .guide-card h2 { font-size: 1.4rem; font-weight: 800; color: var(--primary-navy); margin-bottom: 0.75rem; }
+    .guide-card h3 { font-size: 1.08rem; font-weight: 800; color: var(--primary-navy); margin: 1.3rem 0 0.5rem; }
+    .guide-card p, .guide-card li { color: #475569; font-size: 0.95rem; line-height: 1.7; margin-bottom: 0.6rem; }
+    .guide-card ul { padding-left: 1.25rem; }
+    .formula-box {
+      font-family: var(--font-mono);
+      background: #0b1120;
+      color: #6ee7b7;
+      padding: 1rem 1.2rem;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      margin: 0.9rem 0 1.2rem;
+      overflow-x: auto;
+    }
+    .embed-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.35rem;
+      margin-top: 1.5rem;
+    }
+    .embed-box textarea {
+      width: 100%;
+      height: 78px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      margin: 0.6rem 0;
+      resize: none;
+      background: #ffffff;
+    }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      border-top: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      background: #ffffff;
+    }
+    footer a { color: var(--accent-emerald-dark); text-decoration: none; font-weight: 600; }
+    @media print {
+      .rr-nav-wrap, .action-row, .embed-box, footer { display: none !important; }
+      .calc-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="rr-nav-wrap">
+    <header class="rr-nav">
+      <a href="/" class="rr-logo">
+        <img src="/favicon.svg" alt="RealRefin Logo" width="30" height="30" style="border-radius: 7px;">
+        Real<span>Refin</span>.com
+      </a>
+      <ul class="nav-links">
+        <li><a href="/">All 80+ Calculators</a></li>
+        <li><a href="/wealth-percentile-calculator">Wealth Percentile</a></li>
+        <li><a href="/mortgage-payoff-vs-investing-calculator">Payoff vs. Investing</a></li>
+        <li><a href="/commute-cost-calculator">Commute Cost</a></li>
+        <li><a href="/" class="btn-nav-back">← Back to Directory</a></li>
+      </ul>
+    </header>
+  </div>
+
+  <main class="container">
+    <section class="page-hero">
+      <div class="hero-pill">🏝️ 2026 Financial Independence • Individual &amp; Couples Mode</div>
+      <h1>Coast FIRE Calculator &amp; <span>Coast FIRE Number</span> Engine</h1>
+      <p>
+        Calculate your exact Coast FIRE number, full FIRE target, and the precise age when compound growth alone can carry your portfolio to retirement—built for both individuals and couples.
+      </p>
+    </section>
+
+    <section class="calc-grid" aria-label="Coast FIRE Calculator">
+      <!-- LEFT: INPUTS -->
+      <div class="card">
+        <div class="card-title">
+          <span>🎯 Your FIRE Profile</span>
+          <div class="toggle-row">
+            <button type="button" class="pill-btn active" data-currency="USD">🇺🇸 USD ($)</button>
+            <button type="button" class="pill-btn" data-currency="GBP">🇬🇧 GBP (£)</button>
+            <button type="button" class="pill-btn" data-currency="INR">🇮🇳 INR (₹)</button>
+          </div>
+        </div>
+
+        <div class="mode-tabs" role="tablist" aria-label="Household Mode">
+          <button type="button" class="mode-tab active" data-household="single">👤 Individual</button>
+          <button type="button" class="mode-tab" data-household="couples">👫 Couples (Dual)</button>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="currentAge"><span id="age1Label">Current Age</span></label>
+            <input type="number" id="currentAge" value="30" min="18" max="80" step="1">
+          </div>
+          <div class="field" id="partnerAgeWrap" style="display:none;">
+            <label for="partnerAge">Partner's Current Age</label>
+            <input type="number" id="partnerAge" value="29" min="18" max="80" step="1">
+          </div>
+          <div class="field">
+            <label for="retireAge">Target Retirement Age</label>
+            <input type="number" id="retireAge" value="65" min="30" max="85" step="1">
+          </div>
+          <div class="field">
+            <label for="annualSpend"><span id="spendLabel">Annual Retirement Spending</span></label>
+            <input type="number" id="annualSpend" value="60000" min="1000" step="1000">
+          </div>
+        </div>
+
+        <div class="section-sub-label" id="assetsSectionLabel">💰 Current Investments &amp; Contributions</div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="currentInvested"><span id="inv1Label">Current Invested Assets</span></label>
+            <input type="number" id="currentInvested" value="185000" min="0" step="5000">
+          </div>
+          <div class="field">
+            <label for="monthlyContrib"><span id="contrib1Label">Monthly Contribution</span></label>
+            <input type="number" id="monthlyContrib" value="1500" min="0" step="100">
+          </div>
+          <div class="field couple-only" style="display:none;">
+            <label for="partnerInvested">Partner's Invested Assets</label>
+            <input type="number" id="partnerInvested" value="115000" min="0" step="5000">
+          </div>
+          <div class="field couple-only" style="display:none;">
+            <label for="partnerContrib">Partner's Monthly Contribution</label>
+            <input type="number" id="partnerContrib" value="1000" min="0" step="100">
+          </div>
+        </div>
+
+        <div class="section-sub-label">📈 Growth, Inflation &amp; Withdrawal Assumptions</div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="nominalReturn">Expected Return (% / yr)</label>
+            <input type="number" id="nominalReturn" value="8.0" min="1" max="20" step="0.25">
+          </div>
+          <div class="field">
+            <label for="inflationRate">Expected Inflation (% / yr)</label>
+            <input type="number" id="inflationRate" value="3.0" min="0" max="15" step="0.25">
+          </div>
+          <div class="field">
+            <label for="swrRate">Safe Withdrawal Rate (%)</label>
+            <input type="number" id="swrRate" value="4.0" min="2" max="8" step="0.25">
+            <div class="hint-text">4.0% = 25x annual spending (Trinity Study).</div>
+          </div>
+          <div class="field">
+            <label>Real Return (Inflation-Adj.)</label>
+            <input type="text" id="realReturnDisplay" value="4.85%" readonly style="background:#f8fafc;color:var(--accent-emerald-dark);">
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: LIVE RESULTS -->
+      <div class="card results-sticky">
+        <div class="card-title">
+          <span>📊 Coast FIRE Projection</span>
+          <span id="statusBadge" style="font-size:0.75rem;color:var(--accent-emerald-dark);font-family:var(--font-mono);">TRACKING</span>
+        </div>
+
+        <div class="savings-hero-box">
+          <div class="savings-label">Your Coast FIRE Number (Today's Dollars)</div>
+          <div class="savings-value" id="coastNumberOut">$285,882</div>
+          <div class="savings-sub">
+            <span>Full FIRE Target: <strong id="fireNumberOut" style="color:#fff;">$1,500,000</strong></span>
+            <span>Coast Age: <strong id="coastAgeOut" style="color:#34d399;">Age 34</strong></span>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-head">
+            <span id="progressLabel">Progress to Coast FIRE</span>
+            <span id="progressPctOut">64.7%</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progressBar" style="width: 64.7%;"></div>
+          </div>
+        </div>
+
+        <div class="cpm-split">
+          <div class="cpm-card highlight">
+            <small>🚀 Projected at Retirement</small>
+            <div class="cpm-num" id="projectedRetireOut">$2,487,110</div>
+            <div class="cpm-sub" id="projectedNote">If you keep contributing</div>
+          </div>
+          <div class="cpm-card">
+            <small>🏖️ If You Stop Saving Today</small>
+            <div class="cpm-num" id="coastOnlyRetireOut">$970,715</div>
+            <div class="cpm-sub" id="coastGapNote">Shortfall vs. FIRE target</div>
+          </div>
+        </div>
+
+        <table class="tco-table" aria-label="Coast FIRE Milestone Schedule">
+          <thead>
+            <tr>
+              <th>Age</th>
+              <th>With Contributions</th>
+              <th>Coast Number Needed</th>
+            </tr>
+          </thead>
+          <tbody id="milestoneBody"></tbody>
+        </table>
+
+        <div class="action-row">
+          <button type="button" class="btn-action btn-copy" id="copyResultBtn">📋 Copy Plan</button>
+          <button type="button" class="btn-action btn-wa" id="waShareBtn">💬 Share WhatsApp</button>
+          <button type="button" class="btn-action btn-print" onclick="window.print()">🖨️ Print / Save PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-card">
+      <h2>How to Calculate Your Coast FIRE Number</h2>
+      <p>
+        <strong>Coast FIRE</strong> is the financial milestone where your existing retirement investments will grow—purely through compound interest—to your full FIRE number by retirement age, without adding another dollar. Our <strong>Coast FIRE calculator</strong> works in real (inflation-adjusted) terms so every number reflects today's purchasing power.
+      </p>
+
+      <h3>Coast FIRE Number Formula</h3>
+      <div class="formula-box">
+        Full FIRE Number = Annual Retirement Spending ÷ Safe Withdrawal Rate (e.g. 0.04)<br>
+        Real Return Rate = ((1 + Expected Return) ÷ (1 + Inflation)) − 1<br>
+        Coast FIRE Number = Full FIRE Number ÷ (1 + Real Return Rate) ^ (Retirement Age − Current Age)
+      </div>
+      <ul>
+        <li><strong>Individual vs. Couples Mode:</strong> Switch to <em>Couples (Dual)</em> at the top to combine both partners' current portfolios and monthly savings against your shared household retirement budget.</li>
+        <li><strong>Why Real Returns Matter:</strong> Using an 8% nominal return minus 3% inflation (~4.85% real return) ensures your projected retirement balance covers real-world future living costs.</li>
+        <li><strong>Life After Coast FIRE:</strong> Once you hit your Coast FIRE number, you only need to cover current bills—opening the door to part-time work, passion projects, or lower-stress careers.</li>
+      </ul>
+
+      <div class="embed-box">
+        <strong style="color:var(--primary-navy);font-size:0.92rem;">🔗 Embed This Coast FIRE Calculator on Your Site</strong>
+        <textarea readonly id="embedCodeBox">&lt;iframe src="https://realrefin.com/coast-fire-calculator" width="100%" height="780" style="border:1px solid #e2e8f0;border-radius:12px;" loading="lazy"&gt;&lt;/iframe&gt;&lt;p style="font-size:12px;"&gt;Powered by &lt;a href="https://realrefin.com/coast-fire-calculator" rel="nofollow noopener"&gt;RealRefin Coast FIRE Calculator&lt;/a&gt;&lt;/p&gt;</textarea>
+        <button type="button" class="pill-btn" id="copyEmbedBtn">Copy Embed Code</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 <a href="/">RealRefin.com</a> &bull; Free Financial Independence &amp; Retirement Engines &bull; <a href="/privacy-policy">Privacy Policy</a> &bull; <a href="/disclaimer">Disclaimer</a></p>
+  </footer>
+
+  <script>
+  document.addEventListener('DOMContentLoaded', function() {
+    'use strict';
+
+    const CURRENCIES = {
+      USD: { symbol: '$', spend: 60000, inv1: 185000, contrib1: 1500, inv2: 115000, contrib2: 1000 },
+      GBP: { symbol: '£', spend: 45000, inv1: 135000, contrib1: 1100, inv2: 85000, contrib2: 800 },
+      INR: { symbol: '₹', spend: 1200000, inv1: 2500000, contrib1: 50000, inv2: 1500000, contrib2: 35000 }
+    };
+
+    let activeCurrency = 'USD';
+    let householdMode = 'single'; // 'single' | 'couples'
+    const el = id => document.getElementById(id);
+
+    function fmt(val) {
+      const sym = CURRENCIES[activeCurrency].symbol;
+      const sign = val < 0 ? '-' : '';
+      return sign + sym + Math.round(Math.abs(val)).toLocaleString('en-US');
+    }
+
+    function applyCurrencyDefaults() {
+      const c = CURRENCIES[activeCurrency];
+      el('annualSpend').value = c.spend;
+      el('currentInvested').value = c.inv1;
+      el('monthlyContrib').value = c.contrib1;
+      el('partnerInvested').value = c.inv2;
+      el('partnerContrib').value = c.contrib2;
+      calculate();
+    }
+
+    function applyHouseholdMode() {
+      const isCouples = householdMode === 'couples';
+      el('partnerAgeWrap').style.display = isCouples ? 'block' : 'none';
+      document.querySelectorAll('.couple-only').forEach(node => {
+        node.style.display = isCouples ? 'block' : 'none';
+      });
+      el('age1Label').textContent = isCouples ? 'Partner 1 Age' : 'Current Age';
+      el('inv1Label').textContent = isCouples ? 'Partner 1 Invested Assets' : 'Current Invested Assets';
+      el('contrib1Label').textContent = isCouples ? 'Partner 1 Monthly Savings' : 'Monthly Contribution';
+      el('spendLabel').textContent = isCouples ? 'Household Annual Spending' : 'Annual Retirement Spending';
+      calculate();
+    }
+
+    function calculate() {
+      const age1       = Math.max(18, parseInt(el('currentAge').value, 10) || 30);
+      const age2       = Math.max(18, parseInt(el('partnerAge').value, 10) || 29);
+      const anchorAge  = householdMode === 'couples' ? Math.round((age1 + age2) / 2) : age1;
+      const retireAge  = Math.max(anchorAge + 1, parseInt(el('retireAge').value, 10) || 65);
+      const yearsLeft  = retireAge - anchorAge;
+
+      const annualSpend = Math.max(1000, parseFloat(el('annualSpend').value) || 0);
+      const inv1        = Math.max(0, parseFloat(el('currentInvested').value) || 0);
+      const contrib1    = Math.max(0, parseFloat(el('monthlyContrib').value) || 0);
+      const inv2        = householdMode === 'couples' ? Math.max(0, parseFloat(el('partnerInvested').value) || 0) : 0;
+      const contrib2    = householdMode === 'couples' ? Math.max(0, parseFloat(el('partnerContrib').value) || 0) : 0;
+
+      const totalInvested = inv1 + inv2;
+      const totalMonthly  = contrib1 + contrib2;
+
+      const nominal = Math.max(0, parseFloat(el('nominalReturn').value) || 0) / 100;
+      const infl    = Math.max(0, parseFloat(el('inflationRate').value) || 0) / 100;
+      const swr     = Math.max(0.5, parseFloat(el('swrRate').value) || 4) / 100;
+
+      const realReturn = ((1 + nominal) / (1 + infl)) - 1;
+      el('realReturnDisplay').value = (realReturn * 100).toFixed(2) + '%';
+
+      const fireNumber  = annualSpend / swr;
+      const coastNumber = fireNumber / Math.pow(1 + realReturn, yearsLeft);
+
+      const coastOnlyAtRetire = totalInvested * Math.pow(1 + realReturn, yearsLeft);
+
+      // Simulate monthly compounding in real terms to find exact Coast Age & retirement total
+      const monthlyRealRate = Math.pow(1 + realReturn, 1 / 12) - 1;
+      let balance = totalInvested;
+      let coastReachedAge = totalInvested >= coastNumber ? anchorAge : null;
+      const yearlySnapshots = [];
+
+      for (let y = 1; y <= yearsLeft; y++) {
+        for (let m = 0; m < 12; m++) {
+          balance = balance * (1 + monthlyRealRate) + totalMonthly;
+        }
+        const currAge = anchorAge + y;
+        const reqCoast = fireNumber / Math.pow(1 + realReturn, yearsLeft - y);
+        if (coastReachedAge === null && balance >= reqCoast) {
+          coastReachedAge = currAge;
+        }
+        yearlySnapshots.push({ age: currAge, balance, reqCoast });
+      }
+
+      const pct = coastNumber > 0 ? Math.min(100, (totalInvested / coastNumber) * 100) : 100;
+      const achieved = totalInvested >= coastNumber;
+
+      el('coastNumberOut').textContent = fmt(coastNumber);
+      el('fireNumberOut').textContent  = fmt(fireNumber);
+
+      if (achieved) {
+        el('statusBadge').textContent = '🎉 COAST FIRE ACHIEVED';
+        el('coastAgeOut').textContent = `Achieved (Age ${anchorAge})`;
+        el('progressLabel').textContent = 'Coast FIRE Reached!';
+      } else if (coastReachedAge !== null) {
+        el('statusBadge').textContent = 'ON TRACK';
+        el('coastAgeOut').textContent = `Age ${coastReachedAge} (${coastReachedAge - anchorAge} yrs)`;
+        el('progressLabel').textContent = 'Progress to Coast FIRE';
+      } else {
+        el('statusBadge').textContent = 'NEEDS BOOST';
+        el('coastAgeOut').textContent = `After Age ${retireAge}`;
+        el('progressLabel').textContent = 'Progress to Coast FIRE';
+      }
+
+      el('progressPctOut').textContent = pct.toFixed(1) + '%';
+      el('progressBar').style.width = pct.toFixed(1) + '%';
+
+      el('projectedRetireOut').textContent = fmt(balance);
+      el('coastOnlyRetireOut').textContent = fmt(coastOnlyAtRetire);
+
+      const gap = coastOnlyAtRetire - fireNumber;
+      el('coastGapNote').textContent = gap >= 0
+        ? `+${fmt(gap)} surplus vs. FIRE`
+        : `${fmt(gap)} vs. FIRE target`;
+
+      // Render up to 5 evenly spaced milestone rows
+      const tbody = el('milestoneBody');
+      tbody.innerHTML = '';
+      const step = Math.max(1, Math.floor(yearlySnapshots.length / 5));
+      const picked = yearlySnapshots.filter((_, idx) => (idx + 1) % step === 0 || idx === yearlySnapshots.length - 1).slice(0, 5);
+      picked.forEach(row => {
+        const tr = document.createElement('tr');
+        const hit = row.balance >= row.reqCoast;
+        tr.innerHTML = `<td>Age ${row.age} ${hit ? '✅' : ''}</td><td>${fmt(row.balance)}</td><td>${fmt(row.reqCoast)}</td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    document.querySelectorAll('[data-currency]').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('[data-currency]').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        activeCurrency = this.getAttribute('data-currency');
+        applyCurrencyDefaults();
+      });
+    });
+
+    document.querySelectorAll('[data-household]').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('[data-household]').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        householdMode = this.getAttribute('data-household');
+        applyHouseholdMode();
+      });
+    });
+
+    ['currentAge','partnerAge','retireAge','annualSpend','currentInvested','monthlyContrib','partnerInvested','partnerContrib','nominalReturn','inflationRate','swrRate']
+      .forEach(id => {
+        el(id).addEventListener('input', calculate);
+        el(id).addEventListener('change', calculate);
+      });
+
+    el('copyResultBtn').addEventListener('click', function() {
+      const text = `My Coast FIRE Plan (${householdMode === 'couples' ? 'Couples' : 'Individual'}):\n` +
+        `• Coast FIRE Number: ${el('coastNumberOut').textContent} (${el('progressPctOut').textContent} funded)\n` +
+        `• Full FIRE Target: ${el('fireNumberOut').textContent} | Coast Age: ${el('coastAgeOut').textContent}\n` +
+        `Calculate yours: https://realrefin.com/coast-fire-calculator`;
+      navigator.clipboard.writeText(text).then(() => {
+        this.textContent = '✅ Copied!';
+        setTimeout(() => { this.textContent = '📋 Copy Plan'; }, 2000);
+      });
+    });
+
+    el('waShareBtn').addEventListener('click', function() {
+      const msg = `My Coast FIRE number is ${el('coastNumberOut').textContent} (Full FIRE: ${el('fireNumberOut').textContent}, Coast Age: ${el('coastAgeOut').textContent}). Calculate yours: https://realrefin.com/coast-fire-calculator`;
+      window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    });
+
+    el('copyEmbedBtn').addEventListener('click', function() {
+      const box = el('embedCodeBox');
+      box.select();
+      navigator.clipboard.writeText(box.value).then(() => {
+        this.textContent = '✅ Embed Code Copied!';
+        setTimeout(() => { this.textContent = 'Copy Embed Code'; }, 2000);
+      });
+    });
+
+    calculate();
+  });
+  </script>
+</body>
+</html>
