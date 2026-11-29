@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salary to Hourly Calculator | Annual to Hourly &amp; Overtime Converter (2026)</title>
+  <meta name="description" content="Free salary to hourly calculator &amp; hourly to annual salary calculator with overtime. Learn how to calculate annual salary to hourly rate, biweekly, monthly, and take-home pay.">
+  <meta name="keywords" content="salary to hourly calculator, annual to hourly salary calculator, salary calculator hourly to annual, hourly to salary calculator with overtime, how do you calculate annual salary to hourly rate, paycheck converter">
+  <link rel="canonical" href="https://realrefin.com/salary-to-hourly-calculator">
+  <meta property="og:title" content="Salary to Hourly Calculator &amp; Overtime Pay Engine | RealRefin">
+  <meta property="og:description" content="Convert annual salary to hourly rate or hourly wage with overtime to annual salary—complete with biweekly, monthly, and take-home breakdowns.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://realrefin.com/salary-to-hourly-calculator">
+  <meta property="og:image" content="https://realrefin.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://realrefin.com/og-image.png">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#10b981">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Salary to Hourly Calculator & Overtime Pay Engine",
+        "url": "https://realrefin.com/salary-to-hourly-calculator",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Convert annual salary to hourly rate and hourly pay with overtime to annual, monthly, biweekly, and estimated take-home pay."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do you calculate annual salary to hourly rate?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Divide your annual salary by your total working hours per year (Hours per Week × Weeks per Year). For a standard 40-hour workweek across 52 weeks (2,080 hours), a $60,000 annual salary equals $60,000 ÷ 2,080 = $28.85 per hour."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you calculate hourly to salary with overtime?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Multiply your regular weekly hours by your hourly rate, add your weekly overtime hours multiplied by your overtime rate (typically 1.5x or 2.0x), and multiply the weekly total by your working weeks per year."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many work hours are in a year?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A standard full-time year has 2,080 working hours (40 hours per week × 52 weeks). If you take 2 weeks of unpaid time off (50 working weeks), the denominator is 2,000 hours."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary-navy: #0b1120;
+      --secondary-navy: #162033;
+      --accent-emerald: #10b981;
+      --accent-emerald-dark: #047857;
+      --accent-emerald-light: #ecfdf5;
+      --accent-emerald-border: #a7f3d0;
+      --accent-amber: #d97706;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --bg-light: #f8fafc;
+      --card-bg: #ffffff;
+      --border-color: #e2e8f0;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.06), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 12px 24px -4px rgba(15, 23, 42, 0.08);
+      --font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body {
+      font-family: var(--font-family);
+      background: var(--bg-light);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .rr-nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(248, 250, 252, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 1.75rem;
+    }
+    .rr-nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .rr-logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary-navy);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      letter-spacing: -0.03em;
+    }
+    .rr-logo span { color: var(--accent-emerald); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: #475569;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .nav-links a:hover { color: var(--accent-emerald-dark); }
+    .btn-nav-back {
+      background: var(--primary-navy);
+      color: #fff !important;
+      padding: 0.48rem 0.95rem;
+      border-radius: 9px;
+      font-weight: 700 !important;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.25rem 4rem; }
+
+    .page-hero {
+      background: linear-gradient(135deg, #0b1120 0%, #162033 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 2.25rem;
+      margin-bottom: 2rem;
+      border-bottom: 4px solid var(--accent-emerald);
+      box-shadow: var(--shadow-lg);
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: #6ee7b7;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.32rem 0.8rem;
+      border-radius: 50px;
+      margin-bottom: 0.9rem;
+    }
+    .page-hero h1 {
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+      margin-bottom: 0.65rem;
+    }
+    .page-hero h1 span { color: #34d399; }
+    .page-hero p { color: #cbd5e1; font-size: 0.98rem; max-width: 820px; }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 1.75rem;
+      align-items: start;
+      margin-bottom: 3rem;
+    }
+    .calc-grid > * { min-width: 0; max-width: 100%; }
+    @media (max-width: 920px) {
+      .calc-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 1.6rem;
+      box-shadow: var(--shadow-md);
+    }
+    @media (max-width: 480px) {
+      .card { padding: 1.1rem; }
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--primary-navy);
+      margin-bottom: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .toggle-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .pill-btn {
+      padding: 0.42rem 0.82rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid var(--border-color);
+      background: #f8fafc;
+      color: #475569;
+      border-radius: 50px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .pill-btn:hover { border-color: #94a3b8; color: var(--primary-navy); }
+    .pill-btn.active { background: var(--primary-navy); color: #ffffff; border-color: var(--primary-navy); }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+      margin-bottom: 1rem;
+    }
+    @media (max-width: 480px) { .mode-tabs { grid-template-columns: 1fr; } }
+    .mode-tab {
+      padding: 0.62rem 0.75rem;
+      border: 1.5px solid var(--border-color);
+      border-radius: 11px;
+      background: #f8fafc;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+    .mode-tab.active {
+      background: var(--accent-emerald-light);
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald-dark);
+    }
+
+    .section-sub-label {
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-emerald-dark);
+      margin: 1.15rem 0 0.65rem;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+    @media (max-width: 520px) { .form-grid-2 { grid-template-columns: 1fr; } }
+
+    .field { margin-bottom: 0.85rem; }
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 0.32rem;
+    }
+    .field input, .field select {
+      width: 100%;
+      height: 43px;
+      padding: 0 0.85rem;
+      border: 1.5px solid var(--border-color);
+      border-radius: 10px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--primary-navy);
+      background: #ffffff;
+      font-family: inherit;
+    }
+    .field input:focus, .field select:focus {
+      outline: none;
+      border-color: var(--accent-emerald);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+    }
+    .hint-text { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem; }
+
+    /* Results Panel */
+    .results-sticky { position: sticky; top: 82px; }
+    .savings-hero-box {
+      background: linear-gradient(135deg, #0b1120 0%, #162033 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 1.45rem;
+      margin-bottom: 1.1rem;
+    }
+    .savings-label { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: #94a3b8; }
+    .savings-value {
+      font-family: var(--font-mono);
+      font-size: clamp(1.9rem, 4vw, 2.55rem);
+      font-weight: 700;
+      color: #34d399;
+      line-height: 1.15;
+      margin: 0.25rem 0 0.6rem;
+    }
+    .savings-sub {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .cpm-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-bottom: 1.1rem;
+    }
+    @media (max-width: 440px) { .cpm-split { grid-template-columns: 1fr; } }
+    .cpm-card {
+      border-radius: 14px;
+      padding: 0.95rem 1rem;
+      border: 1px solid var(--border-color);
+      background: #f8fafc;
+    }
+    .cpm-card.highlight { background: var(--accent-emerald-light); border-color: var(--accent-emerald-border); }
+    .cpm-card small { display: block; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; color: var(--text-muted); }
+    .cpm-card.highlight small { color: var(--accent-emerald-dark); }
+    .cpm-card .cpm-num { font-family: var(--font-mono); font-size: 1.35rem; font-weight: 700; color: var(--primary-navy); margin: 0.15rem 0; }
+    .cpm-card .cpm-sub { font-size: 0.78rem; color: #475569; font-weight: 600; }
+
+    .tco-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      margin-bottom: 1.15rem;
+    }
+    .tco-table th {
+      text-align: left;
+      padding: 0.55rem 0.5rem;
+      border-bottom: 2px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+    }
+    .tco-table th:not(:first-child), .tco-table td:not(:first-child) { text-align: right; }
+    .tco-table td {
+      padding: 0.58rem 0.5rem;
+      border-bottom: 1px solid #f1f5f9;
+      font-weight: 600;
+    }
+    .tco-table td:not(:first-child) { font-family: var(--font-mono); }
+
+    .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; }
+    .btn-action {
+      padding: 0.72rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+    .btn-copy { background: var(--primary-navy); color: #ffffff; }
+    .btn-copy:hover { background: var(--accent-emerald-dark); }
+    .btn-wa { background: #16a34a; color: #ffffff; }
+    .btn-wa:hover { background: #15803d; }
+    .btn-print { grid-column: 1 / -1; background: #f1f5f9; color: var(--primary-navy); border: 1px solid var(--border-color); }
+
+    .guide-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .guide-card h2 { font-size: 1.4rem; font-weight: 800; color: var(--primary-navy); margin-bottom: 0.75rem; }
+    .guide-card h3 { font-size: 1.08rem; font-weight: 800; color: var(--primary-navy); margin: 1.3rem 0 0.5rem; }
+    .guide-card p, .guide-card li { color: #475569; font-size: 0.95rem; line-height: 1.7; margin-bottom: 0.6rem; }
+    .guide-card ul { padding-left: 1.25rem; }
+    .formula-box {
+      font-family: var(--font-mono);
+      background: #0b1120;
+      color: #6ee7b7;
+      padding: 1rem 1.2rem;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      margin: 0.9rem 0 1.2rem;
+      overflow-x: auto;
+    }
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      margin: 1rem 0 1.5rem;
+    }
+    .ref-table th, .ref-table td {
+      padding: 0.55rem 0.75rem;
+      border-bottom: 1px solid var(--border-color);
+      text-align: left;
+    }
+    .ref-table th { background: #f8fafc; font-weight: 800; color: var(--primary-navy); font-size: 0.75rem; text-transform: uppercase; }
+    .ref-table td:not(:first-child) { font-family: var(--font-mono); }
+
+    .embed-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.35rem;
+      margin-top: 1.5rem;
+    }
+    .embed-box textarea {
+      width: 100%;
+      height: 78px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      margin: 0.6rem 0;
+      resize: none;
+      background: #ffffff;
+    }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      border-top: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      background: #ffffff;
+    }
+    footer a { color: var(--accent-emerald-dark); text-decoration: none; font-weight: 600; }
+    @media print {
+      .rr-nav-wrap, .action-row, .embed-box, footer { display: none !important; }
+      .calc-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="rr-nav-wrap">
+    <header class="rr-nav">
+      <a href="/" class="rr-logo">
+        <img src="/favicon.svg" alt="RealRefin Logo" width="30" height="30" style="border-radius: 7px;">
+        Real<span>Refin</span>.com
+      </a>
+      <ul class="nav-links">
+        <li><a href="/">All 80+ Calculators</a></li>
+        <li><a href="/in-hand-salary-calculator">In-Hand Salary (India)</a></li>
+        <li><a href="/1099-tax-calculator">1099 Tax Calculator</a></li>
+        <li><a href="/commute-cost-calculator">Commute Cost</a></li>
+        <li><a href="/" class="btn-nav-back">← Back to Directory</a></li>
+      </ul>
+    </header>
+  </div>
+
+  <main class="container">
+    <section class="page-hero">
+      <div class="hero-pill">💼 2026 Paycheck Converter • Annual ↔ Hourly &amp; Overtime</div>
+      <h1>Salary to Hourly Calculator &amp; <span>Overtime Pay</span> Converter</h1>
+      <p>
+        Instantly convert an annual salary to an hourly rate—or calculate your annual salary from hourly pay with overtime. View gross and estimated take-home pay across hourly, daily, weekly, biweekly, and monthly schedules.
+      </p>
+    </section>
+
+    <section class="calc-grid" aria-label="Salary to Hourly Calculator">
+      <!-- LEFT: INPUTS -->
+      <div class="card">
+        <div class="card-title">
+          <span>💵 Compensation Inputs</span>
+          <div class="toggle-row">
+            <button type="button" class="pill-btn active" data-currency="USD">🇺🇸 USD ($)</button>
+            <button type="button" class="pill-btn" data-currency="GBP">🇬🇧 GBP (£)</button>
+            <button type="button" class="pill-btn" data-currency="INR">🇮🇳 INR (₹)</button>
+          </div>
+        </div>
+
+        <div class="mode-tabs" role="tablist" aria-label="Conversion Direction">
+          <button type="button" class="mode-tab active" data-dir="annualToHourly">💼 Annual → Hourly</button>
+          <button type="button" class="mode-tab" data-dir="hourlyToAnnual">⏱️ Hourly → Annual (+ OT)</button>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field" id="annualInputWrap">
+            <label for="annualSalary">Annual Gross Salary</label>
+            <input type="number" id="annualSalary" value="65000" min="0" step="1000">
+          </div>
+          <div class="field" id="hourlyInputWrap" style="display:none;">
+            <label for="hourlyRateInput">Hourly Pay Rate</label>
+            <input type="number" id="hourlyRateInput" value="31.25" min="0" step="0.5">
+          </div>
+          <div class="field">
+            <label for="hoursPerWeek">Regular Hours / Week</label>
+            <input type="number" id="hoursPerWeek" value="40" min="1" max="100" step="1">
+          </div>
+          <div class="field">
+            <label for="weeksPerYear">Working Weeks / Year</label>
+            <input type="number" id="weeksPerYear" value="52" min="1" max="52" step="1">
+            <div class="hint-text">52 = full year; 50 = 2 weeks unpaid off.</div>
+          </div>
+          <div class="field">
+            <label for="taxRate">Est. Effective Tax Rate (%)</label>
+            <input type="number" id="taxRate" value="22" min="0" max="60" step="1">
+            <div class="hint-text">Used for estimated take-home pay column.</div>
+          </div>
+        </div>
+
+        <div class="section-sub-label">⚡ Overtime Pay (Hourly → Annual Mode)</div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="otHoursPerWeek">Overtime Hours / Week</label>
+            <input type="number" id="otHoursPerWeek" value="0" min="0" max="60" step="1">
+          </div>
+          <div class="field">
+            <label for="otMultiplier">Overtime Multiplier</label>
+            <select id="otMultiplier">
+              <option value="1.5" selected>1.5x (Time &amp; a Half)</option>
+              <option value="2.0">2.0x (Double Time)</option>
+              <option value="1.0">1.0x (Straight Time)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: LIVE RESULTS -->
+      <div class="card results-sticky">
+        <div class="card-title">
+          <span>📊 Paycheck Breakdown</span>
+          <span id="modeBadge" style="font-size:0.75rem;color:var(--accent-emerald-dark);font-family:var(--font-mono);">2,080 HRS/YR</span>
+        </div>
+
+        <div class="savings-hero-box">
+          <div class="savings-label" id="heroLabel">Your Equivalent Hourly Rate (Gross)</div>
+          <div class="savings-value" id="heroValueOut">$31.25 / hr</div>
+          <div class="savings-sub">
+            <span>Est. Take-Home: <strong id="heroNetOut" style="color:#fff;">$24.38 / hr</strong></span>
+            <span>Annual Gross: <strong id="heroAnnualOut" style="color:#34d399;">$65,000</strong></span>
+          </div>
+        </div>
+
+        <div class="cpm-split">
+          <div class="cpm-card highlight">
+            <small>📅 Biweekly Paycheck (Gross)</small>
+            <div class="cpm-num" id="biweeklyGrossOut">$2,500</div>
+            <div class="cpm-sub" id="biweeklyNetOut">$1,950 est. take-home</div>
+          </div>
+          <div class="cpm-card">
+            <small>🗓️ Monthly Pay (Gross)</small>
+            <div class="cpm-num" id="monthlyGrossOut">$5,417</div>
+            <div class="cpm-sub" id="monthlyNetOut">$4,225 est. take-home</div>
+          </div>
+        </div>
+
+        <table class="tco-table" aria-label="Pay Frequency Breakdown">
+          <thead>
+            <tr>
+              <th>Pay Period</th>
+              <th>Gross Pay</th>
+              <th>Est. Take-Home</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Hourly (Effective)</td>
+              <td id="tGrossHr">$31.25</td>
+              <td id="tNetHr">$24.38</td>
+            </tr>
+            <tr>
+              <td>Daily (8-Hr Equiv.)</td>
+              <td id="tGrossDay">$250.00</td>
+              <td id="tNetDay">$195.00</td>
+            </tr>
+            <tr>
+              <td>Weekly</td>
+              <td id="tGrossWk">$1,250</td>
+              <td id="tNetWk">$975</td>
+            </tr>
+            <tr>
+              <td>Biweekly (26/yr)</td>
+              <td id="tGrossBi">$2,500</td>
+              <td id="tNetBi">$1,950</td>
+            </tr>
+            <tr>
+              <td>Semi-Monthly (24/yr)</td>
+              <td id="tGrossSemi">$2,708</td>
+              <td id="tNetSemi">$2,113</td>
+            </tr>
+            <tr>
+              <td>Monthly (12/yr)</td>
+              <td id="tGrossMo">$5,417</td>
+              <td id="tNetMo">$4,225</td>
+            </tr>
+            <tr>
+              <td><strong>Annual Total</strong></td>
+              <td id="tGrossYr"><strong>$65,000</strong></td>
+              <td id="tNetYr"><strong>$50,700</strong></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="action-row">
+          <button type="button" class="btn-action btn-copy" id="copyResultBtn">📋 Copy Breakdown</button>
+          <button type="button" class="btn-action btn-wa" id="waShareBtn">💬 Share WhatsApp</button>
+          <button type="button" class="btn-action btn-print" onclick="window.print()">🖨️ Print / Save PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-card">
+      <h2>How Do You Calculate Annual Salary to Hourly Rate?</h2>
+      <p>
+        To convert an annual salary into an hourly wage, divide your annual gross pay by the total number of hours you work in a year. For a standard 40-hour workweek over 52 weeks, that denominator is <strong>2,080 hours</strong>.
+      </p>
+
+      <h3>Salary ↔ Hourly &amp; Overtime Formulas</h3>
+      <div class="formula-box">
+        Hourly Rate = Annual Salary ÷ (Hours per Week × Weeks per Year)<br>
+        Annual Salary (with Overtime) = [(Regular Hrs × Rate) + (OT Hrs × Rate × 1.5)] × Weeks per Year
+      </div>
+
+      <h3>Quick Salary to Hourly Conversion Chart (40 hrs/wk, 52 wks/yr)</h3>
+      <table class="ref-table" aria-label="Salary to Hourly Reference Table">
+        <thead>
+          <tr>
+            <th>Annual Salary</th>
+            <th>Hourly Rate</th>
+            <th>Biweekly Gross</th>
+            <th>Monthly Gross</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>$40,000 / yr</td><td>$19.23 / hr</td><td>$1,538</td><td>$3,333</td></tr>
+          <tr><td>$50,000 / yr</td><td>$24.04 / hr</td><td>$1,923</td><td>$4,167</td></tr>
+          <tr><td>$60,000 / yr</td><td>$28.85 / hr</td><td>$2,308</td><td>$5,000</td></tr>
+          <tr><td>$75,000 / yr</td><td>$36.06 / hr</td><td>$2,885</td><td>$6,250</td></tr>
+          <tr><td>$100,000 / yr</td><td>$48.08 / hr</td><td>$3,846</td><td>$8,333</td></tr>
+          <tr><td>$125,000 / yr</td><td>$60.10 / hr</td><td>$4,808</td><td>$10,417</td></tr>
+        </tbody>
+      </table>
+
+      <div class="embed-box">
+        <strong style="color:var(--primary-navy);font-size:0.92rem;">🔗 Embed This Salary to Hourly Calculator on Your Site</strong>
+        <textarea readonly id="embedCodeBox">&lt;iframe src="https://realrefin.com/salary-to-hourly-calculator" width="100%" height="780" style="border:1px solid #e2e8f0;border-radius:12px;" loading="lazy"&gt;&lt;/iframe&gt;&lt;p style="font-size:12px;"&gt;Powered by &lt;a href="https://realrefin.com/salary-to-hourly-calculator" rel="nofollow noopener"&gt;RealRefin Salary to Hourly Calculator&lt;/a&gt;&lt;/p&gt;</textarea>
+        <button type="button" class="pill-btn" id="copyEmbedBtn">Copy Embed Code</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 <a href="/">RealRefin.com</a> &bull; Free Paycheck &amp; Personal Finance Engines &bull; <a href="/privacy-policy">Privacy Policy</a> &bull; <a href="/disclaimer">Disclaimer</a></p>
+  </footer>
+
+  <script>
+  document.addEventListener('DOMContentLoaded', function() {
+    'use strict';
+
+    const CURRENCIES = {
+      USD: { symbol: '$', annual: 65000, hourly: 31.25 },
+      GBP: { symbol: '£', annual: 45000, hourly: 21.63 },
+      INR: { symbol: '₹', annual: 1200000, hourly: 576.92 }
+    };
+
+    let activeCurrency = 'USD';
+    let direction = 'annualToHourly'; // 'annualToHourly' | 'hourlyToAnnual'
+    const el = id => document.getElementById(id);
+
+    function fmt(val, dec = 0) {
+      const sym = CURRENCIES[activeCurrency].symbol;
+      return sym + Math.abs(val).toLocaleString('en-US', {
+        minimumFractionDigits: dec,
+        maximumFractionDigits: dec
+      });
+    }
+
+    function applyDirection() {
+      const isA2H = direction === 'annualToHourly';
+      el('annualInputWrap').style.display = isA2H ? 'block' : 'none';
+      el('hourlyInputWrap').style.display = isA2H ? 'none' : 'block';
+      if (!isA2H && parseFloat(el('otHoursPerWeek').value) === 0) {
+        el('otHoursPerWeek').value = 5;
+      }
+      calculate();
+    }
+
+    function calculate() {
+      const hrsPerWk   = Math.max(1, parseFloat(el('hoursPerWeek').value) || 40);
+      const wksPerYr   = Math.min(52, Math.max(1, parseFloat(el('weeksPerYear').value) || 52));
+      const taxRate    = Math.min(80, Math.max(0, parseFloat(el('taxRate').value) || 0)) / 100;
+      const otHrs      = Math.max(0, parseFloat(el('otHoursPerWeek').value) || 0);
+      const otMult     = Math.max(1, parseFloat(el('otMultiplier').value) || 1.5);
+
+      const baseHoursYr = hrsPerWk * wksPerYr;
+      const totalHoursYr = (hrsPerWk + otHrs) * wksPerYr;
+      el('modeBadge').textContent = `${totalHoursYr.toLocaleString('en-US')} HRS/YR`;
+
+      let annualGross = 0;
+      let effectiveHourly = 0;
+
+      if (direction === 'annualToHourly') {
+        annualGross = Math.max(0, parseFloat(el('annualSalary').value) || 0);
+        const denomHours = (hrsPerWk + otHrs * otMult) * wksPerYr;
+        effectiveHourly = denomHours > 0 ? annualGross / denomHours : 0;
+        el('heroLabel').textContent = 'Your Equivalent Hourly Rate (Gross)';
+        el('heroValueOut').textContent = `${fmt(effectiveHourly, 2)} / hr`;
+        el('heroNetOut').textContent = `${fmt(effectiveHourly * (1 - taxRate), 2)} / hr`;
+        el('heroAnnualOut').textContent = fmt(annualGross);
+      } else {
+        const baseRate = Math.max(0, parseFloat(el('hourlyRateInput').value) || 0);
+        const weeklyGross = (hrsPerWk * baseRate) + (otHrs * baseRate * otMult);
+        annualGross = weeklyGross * wksPerYr;
+        effectiveHourly = totalHoursYr > 0 ? annualGross / totalHoursYr : baseRate;
+        el('heroLabel').textContent = otHrs > 0 ? 'Annual Gross Salary (Incl. Overtime)' : 'Annual Gross Salary';
+        el('heroValueOut').textContent = fmt(annualGross);
+        el('heroNetOut').textContent = `${fmt(annualGross * (1 - taxRate))} / yr`;
+        el('heroAnnualOut').textContent = `${fmt(effectiveHourly, 2)} / hr avg`;
+      }
+
+      const annualNet = annualGross * (1 - taxRate);
+      const hourlyNet = effectiveHourly * (1 - taxRate);
+      const dailyGross = effectiveHourly * 8;
+      const dailyNet = hourlyNet * 8;
+      const weeklyGross = annualGross / wksPerYr;
+      const weeklyNet = annualNet / wksPerYr;
+      const biweeklyGross = annualGross / 26;
+      const biweeklyNet = annualNet / 26;
+      const semiGross = annualGross / 24;
+      const semiNet = annualNet / 24;
+      const monthlyGross = annualGross / 12;
+      const monthlyNet = annualNet / 12;
+
+      el('biweeklyGrossOut').textContent = fmt(biweeklyGross);
+      el('biweeklyNetOut').textContent   = `${fmt(biweeklyNet)} est. take-home`;
+      el('monthlyGrossOut').textContent  = fmt(monthlyGross);
+      el('monthlyNetOut').textContent    = `${fmt(monthlyNet)} est. take-home`;
+
+      el('tGrossHr').textContent   = fmt(effectiveHourly, 2);
+      el('tNetHr').textContent     = fmt(hourlyNet, 2);
+      el('tGrossDay').textContent  = fmt(dailyGross, 2);
+      el('tNetDay').textContent    = fmt(dailyNet, 2);
+      el('tGrossWk').textContent   = fmt(weeklyGross);
+      el('tNetWk').textContent     = fmt(weeklyNet);
+      el('tGrossBi').textContent   = fmt(biweeklyGross);
+      el('tNetBi').textContent     = fmt(biweeklyNet);
+      el('tGrossSemi').textContent = fmt(semiGross);
+      el('tNetSemi').textContent   = fmt(semiNet);
+      el('tGrossMo').textContent   = fmt(monthlyGross);
+      el('tNetMo').textContent     = fmt(monthlyNet);
+      el('tGrossYr').innerHTML     = `<strong>${fmt(annualGross)}</strong>`;
+      el('tNetYr').innerHTML       = `<strong>${fmt(annualNet)}</strong>`;
+    }
+
+    document.querySelectorAll('[data-currency]').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('[data-currency]').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        activeCurrency = this.getAttribute('data-currency');
+        el('annualSalary').value = CURRENCIES[activeCurrency].annual;
+        el('hourlyRateInput').value = CURRENCIES[activeCurrency].hourly;
+        calculate();
+      });
+    });
+
+    document.querySelectorAll('[data-dir]').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('[data-dir]').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        direction = this.getAttribute('data-dir');
+        applyDirection();
+      });
+    });
+
+    ['annualSalary','hourlyRateInput','hoursPerWeek','weeksPerYear','taxRate','otHoursPerWeek','otMultiplier']
+      .forEach(id => {
+        el(id).addEventListener('input', calculate);
+        el(id).addEventListener('change', calculate);
+      });
+
+    el('copyResultBtn').addEventListener('click', function() {
+      const text = `Salary to Hourly Breakdown:\n` +
+        `• Hourly (Gross): ${el('tGrossHr').textContent}/hr | Est. Take-Home: ${el('tNetHr').textContent}/hr\n` +
+        `• Biweekly: ${el('biweeklyGrossOut').textContent} | Monthly: ${el('monthlyGrossOut').textContent}\n` +
+        `• Annual Gross: ${el('tGrossYr').textContent} | Est. Net: ${el('tNetYr').textContent}\n` +
+        `Convert yours: https://realrefin.com/salary-to-hourly-calculator`;
+      navigator.clipboard.writeText(text).then(() => {
+        this.textContent = '✅ Copied!';
+        setTimeout(() => { this.textContent = '📋 Copy Breakdown'; }, 2000);
+      });
+    });
+
+    el('waShareBtn').addEventListener('click', function() {
+      const msg = `Salary to Hourly Breakdown: ${el('tGrossYr').textContent}/yr equals ${el('tGrossHr').textContent}/hr (${el('monthlyGrossOut').textContent}/mo). Check yours: https://realrefin.com/salary-to-hourly-calculator`;
+      window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    });
+
+    el('copyEmbedBtn').addEventListener('click', function() {
+      const box = el('embedCodeBox');
+      box.select();
+      navigator.clipboard.writeText(box.value).then(() => {
+        this.textContent = '✅ Embed Code Copied!';
+        setTimeout(() => { this.textContent = 'Copy Embed Code'; }, 2000);
+      });
+    });
+
+    calculate();
+  });
+  </script>
+</body>
+</html>
