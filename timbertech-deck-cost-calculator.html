@@ -1857,8 +1857,8 @@
         <h4>Construction &amp; Home</h4>
         <ul>
           <li><a href="/timbertech-deck-cost-calculator">TimberTech Deck Calculator</a></li>
-          <li><a href="/deck-stairs-cost-calculator">Deck Stairs Calculator</a></li>
-          <li><a href="/deck-paint-cost-calculator">Deck Paint Cost Calculator</a></li>
+          <li><a href="/adu-cost-calculator">ADU Cost Calculator</a></li>
+          <li><a href="/paint-cost-calculator">Paint Cost Calculator</a></li>
           <li><a href="/paver-patio-cost-calculator">Paver Patio &amp; Sand Calculator</a></li>
           <li><a href="/drywall-installation-cost-calculator">Drywall Cost &amp; Material</a></li>
           <li><a href="/concrete-calculator-yards">Concrete Yardage Calculator</a></li>
@@ -2177,7 +2177,7 @@
             `DIY Material Total: ${kpiVal3.textContent}\n` +
             `Stringers Required: ${kpiVal4.textContent}\n\n` +
             `ITEMIZED MATERIAL LIST:\n` + getTableText() +
-            `Generated at: https://realrefin.com/deck-stairs-cost-calculator`;
+            `Generated at: https://realrefin.com/timbertech-deck-cost-calculator`;
         } else if (activeModule === 'paint') {
           copyText = `RealRefin Deck Paint & Stain Estimate (2026)\n` +
             `-------------------------------------------\n` +
@@ -2186,7 +2186,7 @@
             `DIY Material Cost: ${kpiVal3.textContent}\n` +
             `Total Paintable Surface: ${kpiVal4.textContent}\n\n` +
             `ITEMIZED MATERIAL LIST:\n` + getTableText() +
-            `Generated at: https://realrefin.com/deck-paint-cost-calculator`;
+            `Generated at: https://realrefin.com/timbertech-deck-cost-calculator`;
         }
 
         navigator.clipboard.writeText(copyText).then(() => {

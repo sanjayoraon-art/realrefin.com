@@ -4,575 +4,17 @@ const path = require('path');
 
 const PORT = process.env.PORT || 3000;
 
-// Canonical XML Sitemap (Strictly canonical URLs, no duplicates)
-const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://realrefin.com/</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/1099-tax-calculator</loc>
-    <lastmod>2026-11-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/10-year-heloc-payment-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/1031-exchange-tax-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/2-1-buydown-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/203k-loan-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/about</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/adu-cost-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/age-calculator</loc>
-    <lastmod>2026-11-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/airbnb-profit-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/arv-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/assumable-mortgage-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/bah-mortgage-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/bank-statement-loan-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/barndominium-cost-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/brrrr-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/business-loan-payment-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/calculate-debt-to-income-ratio-for-mortgage</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/calculate-fha-mortgage-insurance</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/cash-out-refinance-vs-heloc-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/closing-cost-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/coast-fire-calculator</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/commute-cost-calculator</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/concrete-calculator-yards</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/construction-loan-draw-schedule-excel</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/contact</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/cookie-policy</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/cost-per-square-foot-to-build-a-house-in-alabama</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/cost-segregation-study-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/countertop-square-footage-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/crawl-space-encapsulation-cost-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/creative-financing-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/detail-car-payment-calculator-formulas</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/disclaimer</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/divorce-house-buyout-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/driveway-gravel-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/drywall-installation-cost-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/dscr-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/epoxy-flooring-cost-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/ev-vs-gas-cost-calculator</loc>
-    <lastmod>2026-11-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/cayo-perico-payout-calculator</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/fastest-cars-in-gta-5</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/influencer-rate-calculator</loc>
-    <lastmod>2026-11-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/fence-post-distance-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/gta-5-cheat-codes</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/gta-6-pre-order</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/hard-money-loan-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/hardwood-floor-refinishing-cost-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/home-affordability-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/house-flipping-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/house-hacking-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/interest-rate-cap-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/laminate-flooring-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/lease-amortization-schedule-excel</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/maximum-allowable-offer-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/mid-term-rental-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/mortgage-payoff-vs-investing-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/mortgage-refinance-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/paint-cost-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/paver-patio-cost-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/pmi-removal-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/privacy-policy</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/prorated-rent-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/real-estate-capital-gains-tax-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/real-estate-commission-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/rent-to-own-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/rent-vs-buy-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/youtube-money-calculator</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/in-hand-salary-calculator</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/wealth-percentile-calculator</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/rental-yield-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/reverse-mortgage-purchase-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/roof-truss-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/rubber-mulch-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/salary-to-hourly-calculator</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/section-8-rental-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/seller-financing-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/seller-net-sheet-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/sleep-calculator</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/snowball-debt-calculator</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/spray-foam-insulation-cost-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/subscription-cost-calculator</loc>
-    <lastmod>2026-11-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/tax-planning-calculator</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/square-footage-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/subto-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/terms-of-service</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/timbertech-deck-cost-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/usda-home-loan-mortgage-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/va-bonus-entitlement-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/va-closing-cost-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/va-irrrl-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/wedding-budget-calculator</loc>
-    <lastmod>2026-11-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://realrefin.com/wholesale-real-estate-calculator</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-</urlset>`;
+// Load canonical XML Sitemap & Robots.txt from disk once at startup (single source of truth)
+const SITEMAP_PATH = path.join(__dirname, 'sitemap.xml');
+const ROBOTS_PATH = path.join(__dirname, 'robots.txt');
 
-// Robots.txt
-const ROBOTS_TXT = `User-agent: *
-Allow: /
+const SITEMAP_XML = fs.existsSync(SITEMAP_PATH)
+  ? fs.readFileSync(SITEMAP_PATH, 'utf8')
+  : '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>';
 
-Sitemap: https://realrefin.com/sitemap.xml
-`;
+const ROBOTS_TXT = fs.existsSync(ROBOTS_PATH)
+  ? fs.readFileSync(ROBOTS_PATH, 'utf8')
+  : 'User-agent: *\nAllow: /\n\nSitemap: https://realrefin.com/sitemap.xml\n';
 
 // MIME Types
 const MIME_TYPES = {
@@ -1042,7 +484,39 @@ const ALIAS_REDIRECTS = {
   "/wood-floor-refinishing-calculator": "/hardwood-floor-refinishing-cost-calculator"
 };
 
+const HTML_CACHE_CONTROL = 'public, max-age=0, s-maxage=86400, stale-while-revalidate=604800';
+const ASSET_CACHE_CONTROL = 'public, max-age=86400, s-maxage=604800';
+const REDIRECT_CACHE_CONTROL = 'public, max-age=86400, s-maxage=86400';
+
+function sendRedirect(res, location) {
+  res.writeHead(301, {
+    'Location': location,
+    'Cache-Control': REDIRECT_CACHE_CONTROL
+  });
+  res.end();
+}
+
+function sendHtmlFile(res, filePath) {
+  fs.readFile(filePath, (err, data) => {
+    if (!err) {
+      res.writeHead(200, {
+        'Content-Type': 'text/html; charset=utf-8',
+        'Cache-Control': HTML_CACHE_CONTROL
+      });
+      res.end(data);
+      return;
+    }
+    send404(res);
+  });
+}
+
 const server = http.createServer((req, res) => {
+  const host = (req.headers.host || '').toLowerCase().split(':')[0];
+  if (host === 'www.realrefin.com') {
+    sendRedirect(res, 'https://realrefin.com' + req.url);
+    return;
+  }
+
   const reqUrl = req.url.split('?')[0];
 
   // 1. Guaranteed In-Memory Sitemap
@@ -1069,49 +543,26 @@ const server = http.createServer((req, res) => {
   const normalizedRoute = reqUrl.replace(/\/$/, '');
   if (ALIAS_REDIRECTS[reqUrl] || ALIAS_REDIRECTS[normalizedRoute]) {
     const target = ALIAS_REDIRECTS[reqUrl] || ALIAS_REDIRECTS[normalizedRoute];
-    res.writeHead(301, {
-      'Location': target,
-      'Cache-Control': 'public, max-age=86400'
-    });
-    res.end();
+    sendRedirect(res, target);
     return;
   }
 
   // 4. Strip Trailing Slash for Clean URLs (e.g. /dscr-calculator/ -> /dscr-calculator)
   if (reqUrl.length > 1 && reqUrl.endsWith('/')) {
-    res.writeHead(301, {
-      'Location': reqUrl.slice(0, -1),
-      'Cache-Control': 'public, max-age=86400'
-    });
-    res.end();
+    sendRedirect(res, reqUrl.slice(0, -1));
     return;
   }
 
   // 5. Clean URL Redirects: Redirect explicit .html to extensionless URL
   if (reqUrl.endsWith('.html')) {
     const cleanDestination = reqUrl === '/index.html' ? '/' : reqUrl.replace(/\.html$/, '');
-    res.writeHead(301, {
-      'Location': cleanDestination,
-      'Cache-Control': 'public, max-age=86400'
-    });
-    res.end();
+    sendRedirect(res, cleanDestination);
     return;
   }
 
   // 6. Homepage Resolution
   if (reqUrl === '/' || reqUrl === '') {
-    const indexPath = path.join(__dirname, 'index.html');
-    fs.readFile(indexPath, (err, data) => {
-      if (!err) {
-        res.writeHead(200, {
-          'Content-Type': 'text/html; charset=utf-8',
-          'Cache-Control': 'public, max-age=0, must-revalidate'
-        });
-        res.end(data);
-        return;
-      }
-      send404(res);
-    });
+    sendHtmlFile(res, path.join(__dirname, 'index.html'));
     return;
   }
 
@@ -1119,13 +570,17 @@ const server = http.createServer((req, res) => {
   const cleanPath = reqUrl.startsWith('/') ? reqUrl.substring(1) : reqUrl;
   const directFilePath = path.join(__dirname, cleanPath);
   if (fs.existsSync(directFilePath) && fs.statSync(directFilePath).isFile()) {
+    const ext = path.extname(directFilePath).toLowerCase();
+    if (ext === '.html') {
+      sendHtmlFile(res, directFilePath);
+      return;
+    }
     fs.readFile(directFilePath, (err, data) => {
       if (!err) {
-        const ext = path.extname(directFilePath).toLowerCase();
         const contentType = MIME_TYPES[ext] || 'application/octet-stream';
         res.writeHead(200, {
           'Content-Type': contentType,
-          'Cache-Control': ext === '.html' ? 'public, max-age=0, must-revalidate' : 'public, max-age=86400'
+          'Cache-Control': ASSET_CACHE_CONTROL
         });
         res.end(data);
         return;
@@ -1138,17 +593,7 @@ const server = http.createServer((req, res) => {
   // 8. Clean URL HTML Resolution (e.g. /dscr-calculator -> dscr-calculator.html)
   const htmlFilePath = path.join(__dirname, cleanPath + '.html');
   if (fs.existsSync(htmlFilePath) && fs.statSync(htmlFilePath).isFile()) {
-    fs.readFile(htmlFilePath, (err, data) => {
-      if (!err) {
-        res.writeHead(200, {
-          'Content-Type': 'text/html; charset=utf-8',
-          'Cache-Control': 'public, max-age=0, must-revalidate'
-        });
-        res.end(data);
-        return;
-      }
-      send404(res);
-    });
+    sendHtmlFile(res, htmlFilePath);
     return;
   }
 
