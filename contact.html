@@ -6,6 +6,7 @@
   <title>Contact Us | RealRefin Real Estate Tools Support</title>
   <meta name="description" content="Get in touch with the RealRefin.com team. Reach out for technical support, partnership inquiries, calculation feedback, or real estate tool requests.">
   <link rel="canonical" href="https://realrefin.com/contact">
+  <meta property="og:url" content="https://realrefin.com/contact">
 
   <!-- Google Search Favicon & Mobile Touch Icons -->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -17,6 +18,20 @@
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#10b981">
   <meta property="og:image" content="https://realrefin.com/og-image.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "@id": "https://realrefin.com/contact#webpage",
+    "url": "https://realrefin.com/contact",
+    "name": "Contact RealRefin Support & Editorial Team",
+    "description": "Contact RealRefin.com for calculator formula feedback, HUD/VA/FHFA regulatory limit updates, technical bug reports, or privacy and advertising inquiries.",
+    "isPartOf": {
+      "@id": "https://realrefin.com/#website"
+    }
+  }
+  </script>
 
   <style>
     :root {
@@ -316,51 +331,58 @@
 
   <main class="contact-layout">
     <div class="contact-info-col">
-      <h1>Get in Touch</h1>
+      <h1>Contact RealRefin</h1>
       <p>
-        Have questions about our calculation formulas, suggestions for new property financial tools, or media inquiries? We are here to help.
+        Have questions about our mortgage or real estate underwriting formulas, spotted an updated statutory fee or county limit, or want to request a new financial modeling tool? Reach our editorial and engineering team directly below.
       </p>
 
       <div class="info-card-list">
         <div class="info-item">
           <div class="info-icon">✉️</div>
           <div class="info-details">
-            <h4>General Support &amp; Feedback</h4>
+            <h4>Formula Feedback &amp; Technical Support</h4>
             <a href="mailto:support@realrefin.com">support@realrefin.com</a>
-            <p>Typical response time: Under 24 business hours</p>
+            <p>Report calculation edge cases, browser issues, or updated HUD/VA/FHFA limits. Typical response: 1–2 business days.</p>
           </div>
         </div>
 
         <div class="info-item">
           <div class="info-icon">🤝</div>
           <div class="info-details">
-            <h4>Partnership &amp; Advertising</h4>
+            <h4>Partnerships &amp; Editorial Inquiries</h4>
             <a href="mailto:partners@realrefin.com">partners@realrefin.com</a>
-            <p>For mortgage lenders, brokers, and tech integrations</p>
+            <p>For brokerage tool embeds, educational integrations, and advertising inquiries.</p>
           </div>
         </div>
 
         <div class="info-item">
           <div class="info-icon">🛡️</div>
           <div class="info-details">
-            <h4>Data Privacy &amp; Legal</h4>
+            <h4>Data Privacy, Legal &amp; Compliance</h4>
             <a href="mailto:privacy@realrefin.com">privacy@realrefin.com</a>
-            <p>GDPR / CCPA inquiries and rights requests</p>
+            <p>GDPR / CCPA data requests and terms/disclaimer questions.</p>
           </div>
         </div>
 
         <div class="info-item">
           <div class="info-icon">🕒</div>
           <div class="info-details">
-            <h4>Operating Hours</h4>
-            <p>Monday – Friday: 9:00 AM – 6:00 PM (EST)</p>
+            <h4>Support Hours &amp; Advisory Notice</h4>
+            <p>Monday – Friday, 9:00 AM – 6:00 PM EST. Please note we provide technical support for our calculators only and cannot offer personalized mortgage underwriting, tax, or legal advice.</p>
           </div>
         </div>
+      </div>
+
+      <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color); font-size: 0.9rem; color: #475569;">
+        <h2 style="font-size: 1.1rem; font-weight: 700; color: var(--primary-navy); margin-bottom: 0.5rem;">How We Handle Formula &amp; Limit Updates</h2>
+        <p style="margin-bottom: 0.75rem;">
+          When reporting a mathematical discrepancy, please include the calculator URL (for example, <a href="/dscr-calculator" style="color: var(--accent-emerald-dark); font-weight: 600;">DSCR Calculator</a> or <a href="/va-irrrl-calculator" style="color: var(--accent-emerald-dark); font-weight: 600;">VA IRRRL Calculator</a>), the exact input values entered, and the expected statutory reference. Review our <a href="/about" style="color: var(--accent-emerald-dark); font-weight: 600;">Methodology &amp; Regulatory Sources</a> or browse the full <a href="/#suites-directory" style="color: var(--accent-emerald-dark); font-weight: 600;">49-Tool Real Estate Directory</a>.
+        </p>
       </div>
     </div>
 
     <div class="contact-form-col">
-      <h3>Send Us a Message</h3>
+      <h3>Draft Support Email</h3>
       <form id="contactForm">
         <div class="form-group">
           <label class="form-label" for="contactName">Your Name *</label>
@@ -368,7 +390,7 @@
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="contactEmail">Email Address *</label>
+          <label class="form-label" for="contactEmail">Your Email Address *</label>
           <input type="email" id="contactEmail" class="form-input" required placeholder="jane@example.com">
         </div>
 
@@ -376,22 +398,22 @@
           <label class="form-label" for="contactSubject">Inquiry Subject *</label>
           <select id="contactSubject" class="form-select" required>
             <option value="">Please select a topic</option>
-            <option value="calculator-feedback">Calculator Feedback / Formula Question</option>
-            <option value="new-tool-request">Request a New Calculator Feature</option>
-            <option value="advertising">Advertising / Sponsor Inquiry</option>
-            <option value="technical-support">Technical Issue / Bug Report</option>
-            <option value="general">General Inquiry</option>
+            <option value="Calculator Feedback / Formula Question">Calculator Feedback / Formula Question</option>
+            <option value="Request a New Calculator Feature">Request a New Real Estate Calculator</option>
+            <option value="Advertising / Sponsor Inquiry">Advertising / Sponsor Inquiry</option>
+            <option value="Technical Issue / Bug Report">Technical Issue / Bug Report</option>
+            <option value="General Inquiry">General Inquiry</option>
           </select>
         </div>
 
         <div class="form-group">
           <label class="form-label" for="contactMessage">Message *</label>
-          <textarea id="contactMessage" class="form-textarea" required placeholder="How can we assist you with your real estate deal analysis?"></textarea>
+          <textarea id="contactMessage" class="form-textarea" required placeholder="Include the calculator URL and details so our team can assist quickly..."></textarea>
         </div>
 
-        <button type="submit" class="btn-submit" id="btnSubmitForm">Send Message</button>
+        <button type="submit" class="btn-submit" id="btnSubmitForm">Open Pre-Filled Email to Support →</button>
         <div class="form-success-msg" id="formSuccessMsg">
-          ✓ Thank you! Your message has been received. Our team will get back to you within 24 hours.
+          Your email client should open with a pre-addressed message to <strong>support@realrefin.com</strong>. If it did not open automatically, please send your message directly to <a href="mailto:support@realrefin.com" style="color:#065f46;font-weight:700;">support@realrefin.com</a>.
         </div>
       </form>
     </div>
@@ -407,6 +429,7 @@
       <li><a href="/contact">Contact</a></li>
       <li><a href="/terms-of-service">Terms of Service</a></li>
       <li><a href="/disclaimer">Disclaimer</a></li>
+      <li><a href="/cookie-policy">Cookie Policy</a></li>
       <li><a href="/privacy-policy">Privacy Policy</a></li>
     </ul>
     <p>&copy; 2026 RealRefin.com. All rights reserved. Institutional Real Estate Investment Analytics.</p>
@@ -417,14 +440,15 @@
 <script>
 document.getElementById('contactForm').addEventListener('submit', function(e) {
   e.preventDefault();
-  const btn = document.getElementById('btnSubmitForm');
-  btn.textContent = 'Sending...';
-  btn.disabled = true;
+  const name = document.getElementById('contactName').value.trim();
+  const email = document.getElementById('contactEmail').value.trim();
+  const subject = document.getElementById('contactSubject').value.trim();
+  const msg = document.getElementById('contactMessage').value.trim();
 
-  setTimeout(() => {
-    btn.style.display = 'none';
-    document.getElementById('formSuccessMsg').style.display = 'block';
-  }, 600);
+  const mailSubject = encodeURIComponent('[RealRefin] ' + subject + ' - ' + name);
+  const mailBody = encodeURIComponent('Name: ' + name + '\nReply Email: ' + email + '\nTopic: ' + subject + '\n\nMessage:\n' + msg);
+  window.location.href = 'mailto:support@realrefin.com?subject=' + mailSubject + '&body=' + mailBody;
+  document.getElementById('formSuccessMsg').style.display = 'block';
 });
 </script>
 
